@@ -247,7 +247,7 @@ export function cardHtml(p, { variant = "", sizes = "(min-width: 900px) 33vw, (m
 export function skeletonCards(n = 3) {
   return Array.from({ length: n }, () => `<div class="card skeleton-card" aria-hidden="true">
     <div class="card__media skeleton"></div>
-    <div><div class="skeleton skeleton-line w40"></div><div class="skeleton skeleton-line w80"></div><div class="skeleton skeleton-line w60"></div></div>
+    <div class="card__body"><div class="skeleton skeleton-line w80"></div><div class="skeleton skeleton-line w60"></div><div class="skeleton skeleton-line w40"></div></div>
   </div>`).join("");
 }
 

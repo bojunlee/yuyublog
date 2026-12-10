@@ -295,6 +295,10 @@ body.nav-open { overflow: hidden; }
 .skeleton-card .card__media { animation: none; }
 .skeleton-line { height: 14px; margin-top: 10px; }
 .skeleton-line.w60 { width: 60%; } .skeleton-line.w80 { width: 80%; } .skeleton-line.w40 { width: 40%; }
+.skeleton-card .skeleton-line { margin-top: 0; }
+.skeleton-card .skeleton-line:nth-child(1) { height: calc(var(--t-lg) * 1.5); }
+.skeleton-card .skeleton-line:nth-child(2) { height: calc(var(--t-sm) * 1.8 * 2); }
+.skeleton-card .skeleton-line:nth-child(3) { height: 21px; }
 @keyframes shimmer { to { background-position: -100% 0; } }
 
 .state {
@@ -368,7 +372,7 @@ body.nav-open { overflow: hidden; }
 }
 
 /* 4.10 Chips / 分類切換 */
-.chips { display: flex; gap: var(--s-2); overflow-x: auto; scrollbar-width: none; padding: 2px; margin: -2px; }
+.chips { min-height: 46px; display: flex; gap: var(--s-2); overflow-x: auto; scrollbar-width: none; padding: 2px; margin: -2px; }
 .chips::-webkit-scrollbar { display: none; }
 .chip {
   flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 8px 18px;

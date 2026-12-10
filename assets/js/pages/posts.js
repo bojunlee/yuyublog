@@ -94,7 +94,7 @@ async function load(reset) {
     state.items = [];
     syncUrl();
     box.setAttribute("aria-busy", "true");
-    box.innerHTML = skeletonCards(6);
+    box.innerHTML = skeletonCards(3);
     $("load-more").innerHTML = "";
     $("list-status").textContent = "載入中⋯";
   } else {
