@@ -31,10 +31,10 @@ function showHero(ph) {
     el = $("hero-media").querySelector("img");
     $("hero-credit").textContent = ph.credit ? `Photo · ${ph.credit}` : "";
   }
-  const ready = () => requestAnimationFrame(() => hero.classList.add("is-ready"));
-  if (!el || el.complete) ready();
-  else { el.addEventListener("load", ready, { once: true }); el.addEventListener("error", ready, { once: true }); }
-  setTimeout(ready, 2500);     // 網路很慢時文字也不要一直藏著
+  requestAnimationFrame(() => hero.classList.add("is-ready"));      // 文字不等大圖，一執行就進場
+  const loaded = () => requestAnimationFrame(() => hero.classList.add("is-loaded"));
+  if (!el || el.complete) loaded();
+  else { el.addEventListener("load", loaded, { once: true }); el.addEventListener("error", loaded, { once: true }); }
 }
 
 const profileP = getProfile().catch(() => ({}));
@@ -61,7 +61,7 @@ function renderCats(places) {
       <span class="cat-tile__body">
         ${icon(k, "ic--cat")}
         <span class="cat-tile__en">${c.en}</span>
-        <span class="cat-tile__zh">${c.label}<small>${own.length} 篇</small></span>
+        <span class="cat-tile__zh">${c.label}<small>${own.length ? `${own.length} 篇` : "即將推出"}</small></span>
         <span class="cat-tile__go" aria-hidden="true">看文章 ${icon("arrow")}</span>
       </span></a>`;
   }).join("");

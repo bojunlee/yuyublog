@@ -102,7 +102,7 @@ img { height: auto; }
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
 button { cursor: pointer; background: none; border: 0; padding: 0; }
-h1, h2, h3, h4 { margin: 0; font-family: var(--f-serif); font-weight: 700; line-height: 1.3; letter-spacing: .03em; text-wrap: balance; }
+h1, h2, h3, h4 { margin: 0; font-family: var(--f-serif); font-weight: 700; line-height: 1.3; letter-spacing: .03em; text-wrap: balance; word-break: auto-phrase; }
 p { margin: 0; }
 main { min-height: 100svh; }   /* 內容載入前頁尾先留在畫面外，避免版面跳動 */
 ul { margin: 0; padding: 0; }
@@ -175,7 +175,7 @@ ul { margin: 0; padding: 0; }
 .site-nav a[aria-current="page"] { color: var(--sunset); }
 .header-actions { display: flex; align-items: center; gap: var(--s-2); }
 .icon-btn {
-  width: 42px; height: 42px; display: inline-grid; place-items: center; border-radius: var(--r-pill);
+  width: 44px; height: 44px; display: inline-grid; place-items: center; border-radius: var(--r-pill);
   transition: background var(--d-fast) var(--ease), transform var(--d-fast) var(--ease);
 }
 .icon-btn:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
@@ -372,10 +372,10 @@ body.nav-open { overflow: hidden; }
 }
 
 /* 4.10 Chips / 分類切換 */
-.chips { min-height: 46px; display: flex; gap: var(--s-2); overflow-x: auto; scrollbar-width: none; padding: 2px; margin: -2px; }
+.chips { min-height: 48px; display: flex; gap: var(--s-2); overflow-x: auto; scrollbar-width: none; padding: 2px; margin: -2px; }
 .chips::-webkit-scrollbar { display: none; }
 .chip {
-  flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 8px 18px;
+  flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px;
   border-radius: var(--r-pill); border: 1px solid var(--line-strong); background: transparent; color: var(--ink-2);
   font-size: var(--t-sm); font-weight: 500; letter-spacing: .1em;
   transition: background var(--d-fast) var(--ease), color var(--d-fast) var(--ease), border-color var(--d-fast) var(--ease);
@@ -463,7 +463,7 @@ body.nav-open { overflow: hidden; }
   grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--s-5) var(--s-7); padding-top: var(--s-5); margin-top: var(--s-4);
   border-top: 1px solid rgba(251, 246, 238, .3); font-size: var(--t-sm); letter-spacing: .14em;
 }
-.hero__strip b { font-family: var(--f-latin); font-size: 1.6rem; font-weight: 600; letter-spacing: .02em; margin-right: 6px; }
+.hero__strip b { font-family: var(--f-serif); font-size: 1.6rem; font-weight: 700; letter-spacing: .02em; margin-right: 6px; }
 .hero__credit { position: absolute; right: var(--gutter); bottom: 10px; font-size: 11px; opacity: .6; letter-spacing: .08em; }
 .scroll-cue { display: inline-flex; align-items: center; gap: 10px; font-size: var(--t-xs); letter-spacing: .3em; opacity: .85; }
 .scroll-cue::after { content: ""; width: 1px; height: 36px; background: currentColor; transform-origin: top; animation: cue 2.4s var(--ease-in-out) infinite; }
@@ -479,7 +479,7 @@ body.nav-open { overflow: hidden; }
 .voyage__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-8); align-items: center; }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-5); }
 .stat { padding-top: var(--s-4); border-top: 1px solid rgba(251, 246, 238, .25); }
-.stat b { display: block; font-family: var(--f-latin); font-size: clamp(2.6rem, 2rem + 2vw, 3.8rem); font-weight: 600; line-height: 1; }
+.stat b { display: block; font-family: var(--f-serif); font-size: clamp(2.6rem, 2rem + 2vw, 3.8rem); font-weight: 700; line-height: 1; }
 .stat span { font-size: var(--t-sm); letter-spacing: .16em; opacity: .8; }
 
 /* 5.8 內頁標頭 */
@@ -806,7 +806,7 @@ body.nav-open { overflow: hidden; }
 
 .js .hero__media img { transform: scale(1.08); transition: transform var(--d-hero) var(--ease); }
 .js .hero .hero-line { opacity: 0; transform: translateY(18px); transition: opacity var(--d-slow) var(--ease), transform var(--d-slow) var(--ease); transition-delay: calc(200ms + var(--i, 0) * 120ms); }
-.js .hero.is-ready .hero__media img { transform: none; }
+.js .hero.is-loaded .hero__media img { transform: none; }
 .js .hero.is-ready .hero-line { opacity: 1; transform: none; }
 
 @view-transition { navigation: auto; }

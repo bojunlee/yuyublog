@@ -24,7 +24,8 @@ function renderChips() {
   const chip = (key, label, ic, n) => `<button class="chip" type="button" data-cat="${key}" aria-pressed="${state.cat === key}">
       ${ic ? icon(ic) : ""}${label}${n != null ? `<small>${n}</small>` : ""}</button>`;
   $("cat-chips").innerHTML = chip("", "全部", "", all || null) +
-    Object.entries(CATS).map(([k, c]) => chip(k, c.label, k, counts[k] ?? null)).join("");
+    Object.entries(CATS).filter(([k]) => counts[k] !== 0 || state.cat === k)
+      .map(([k, c]) => chip(k, c.label, k, counts[k] ?? null)).join("");
 }
 $("cat-chips").addEventListener("click", e => {
   const b = e.target.closest(".chip");
